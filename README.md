@@ -1,40 +1,48 @@
-# Overview:
+# GitHub Followers (Storyboards and VIPER)
 
-This project is a simple project using Swift programming language, I build it without VIPER architecture. I really like VIPER, but I focus at this project on using 100% programmatic UI, also I like Interface Builder and I work on it at my projects, so at this project I used code to make the UI to help who is use code to write code less by provide some useful extensions.
+Search for a GitHub user and browse their followers. This version uses storyboards, XIBs and the VIPER architecture, with no third-party libraries.
 
+![Swift](https://img.shields.io/badge/Swift-5-F05138) ![iOS](https://img.shields.io/badge/iOS-13.2%2B-000000) ![Architecture](https://img.shields.io/badge/Architecture-VIPER-4285F4)
 
+## Features
 
-# App:
+- Search by username
+- Follower grid with paging and live filtering
+- English and Arabic
+- Reusable alert, loading and empty screens
 
-- The user can enter a GitHub username and retrieve a list of that username's followers.
-- The user can search within these followers for a specific follower.
-- The user is able to tap on a follower from that list to get more information about that follower. 
-- The user is able to save favorite username searches so they don’t have to type them every time. This needs to persist between app launches.
+## Architecture
 
-# Details:
+Every screen is a VIPER module with the same five parts:
 
-- No 3rd Party Libraries
+```text
+Modules/Followers/
+  Contract/     Protocols between the layers
+  View/         Controller, storyboard and cell
+  Presenter/    Screen logic
+  Interactor/   Loads data through the repository
+  Router/       Builds the module and navigates
+```
 
-- Use the GitHub API - No authentication needed 
-    - Followers endpoint - https://developer.github.com/v3/users/followers/
-    - User info endpoint - https://developer.github.com/v3/users/
-    
-- This project include Network Layer using URLSession
-- Codable
-- Image loading and Caching
-- Support Localization
+Networking uses `URLSession` behind protocols, with typed endpoints in `Network/Services`.
 
+## Getting started
 
+```bash
+git clone https://github.com/m7amdelbana/ios-githubfollowers-storyboards.git
+cd ios-githubfollowers-storyboards
+open "GitHubFollowers.xcodeproj"
+```
 
-# Design:
+Pick a simulator and press **⌘R**. To run on a device, choose your own team under **Signing & Capabilities**. The app uses the public [GitHub REST API](https://docs.github.com/rest) and needs no token. GitHub limits how many requests you can make per hour without signing in.
 
-- 100% Responsive UI  design.
-- Dark and Light mode.
+## See also
 
-# Author
+- [ios-githubfollowers](https://github.com/m7amdelbana/ios-githubfollowers): the same idea with a programmatic UI, plus profiles and favorites
+- [viper-module](https://github.com/m7amdelbana/viper-module): an empty VIPER module to copy
 
-Created by Mohamed Elbana on 2020. Copyright © 2020 Mohamed Elbana.
-[LinkedIN](https://www.linkedin.com/in/mohamed-elbana-a5a214ab)
+## Author
 
-Please don't hesitate to ask any clarifying questions about the project if you have any.
+**Mohamed Elbana** · [GitHub](https://github.com/m7amdelbana) · [LinkedIn](https://www.linkedin.com/in/mohamed-elbana-a5a214ab)
 
+Questions and suggestions are welcome: please open an issue.
